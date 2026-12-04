@@ -1,0 +1,371 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account record storing role, status, and contact details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 250 },
+        "role": { "type": "string", "enum": ["family", "nurse"] },
+        "accountStatus": { "type": "string", "enum": ["Active", "Suspended"] },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "NursePublicProfile": {
+      "title": "NursePublicProfile",
+      "description": "Publicly discoverable nurse profile excluding PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "serviceArea": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "specialities": { "type": "array", "description": "Up to 10 clinical specialities" },
+        "languages": { "type": "array", "description": "Up to 8 spoken languages" },
+        "experienceYears": { "type": "number" },
+        "hourlyRate": { "type": "number" },
+        "minHours": { "type": "number" },
+        "additionalFeeNote": { "type": "string", "maxLength": 240 },
+        "available": { "type": "boolean" },
+        "preferredDays": { "type": "array", "description": "Up to 7 weekdays" },
+        "workingHoursStart": { "type": "string", "maxLength": 10 },
+        "workingHoursEnd": { "type": "string", "maxLength": 10 },
+        "certificationsSummary": { "type": "array", "description": "Up to 10 certification labels" },
+        "verificationStatus": { "type": "string", "enum": ["Pending", "Verified", "Rejected", "Needs More Information"] },
+        "verificationNote": { "type": "string", "maxLength": 400 },
+        "accountStatus": { "type": "string", "enum": ["Active", "Suspended"] },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "completedShiftsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "city", "serviceArea", "specialities", "languages", "experienceYears", "hourlyRate", "minHours", "available", "preferredDays", "workingHoursStart", "workingHoursEnd", "verificationStatus", "accountStatus", "ratingAvg", "reviewCount", "completedShiftsCount", "createdAt", "updatedAt"]
+    },
+    "NursePrivateProfile": {
+      "title": "NursePrivateProfile",
+      "description": "Isolated nurse PII, license numbers, and uploaded verification documents.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "residentialAddress": { "type": "string", "maxLength": 250 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "maxLength": 40 },
+        "emergencyContactName": { "type": "string", "maxLength": 100 },
+        "emergencyContactPhone": { "type": "string", "maxLength": 40 },
+        "licenseNumber": { "type": "string", "maxLength": 80 },
+        "education": { "type": "string", "maxLength": 300 },
+        "documents": { "type": "array", "description": "Up to 6 uploaded credential document metadata items" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "phone", "licenseNumber", "createdAt", "updatedAt"]
+    },
+    "PatientProfile": {
+      "title": "PatientProfile",
+      "description": "Older adult patient personal, medical, and permitted access record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 250 },
+        "area": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "primaryContactName": { "type": "string", "maxLength": 100 },
+        "primaryContactPhone": { "type": "string", "maxLength": 40 },
+        "emergencyContactName": { "type": "string", "maxLength": 100 },
+        "emergencyContactPhone": { "type": "string", "maxLength": 40 },
+        "preferredLanguage": { "type": "string", "maxLength": 60 },
+        "carePreferences": { "type": "string", "maxLength": 600 },
+        "conditions": { "type": "array", "description": "Up to 15 conditions" },
+        "medicalHistory": { "type": "string", "maxLength": 1500 },
+        "medications": { "type": "array", "description": "Up to 20 medication schedule objects" },
+        "allergies": { "type": "array", "description": "Up to 15 allergies" },
+        "doctorName": { "type": "string", "maxLength": 100 },
+        "doctorPhone": { "type": "string", "maxLength": 40 },
+        "generalNotes": { "type": "string", "maxLength": 1200 },
+        "prescriptions": { "type": "array", "description": "Up to 10 prescription document references" },
+        "consentConfirmed": { "type": "boolean" },
+        "careManagerIds": { "type": "array", "description": "Up to 10 authorized care manager UIDs" },
+        "viewerIds": { "type": "array", "description": "Up to 10 authorized view-only UIDs" },
+        "careManagerEmails": { "type": "array", "description": "Up to 10 authorized care manager emails" },
+        "viewerEmails": { "type": "array", "description": "Up to 10 authorized viewer emails" },
+        "assignedNurseIds": { "type": "array", "description": "Up to 10 assigned nurse UIDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "age", "address", "area", "city", "primaryContactName", "primaryContactPhone", "emergencyContactName", "emergencyContactPhone", "preferredLanguage", "conditions", "medications", "allergies", "consentConfirmed", "careManagerIds", "viewerIds", "careManagerEmails", "viewerEmails", "assignedNurseIds", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Linked nurse-patient shift booking, attendance, and payment state.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "familyOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseName": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "durationHours": { "type": "number" },
+        "packageType": { "type": "string", "enum": ["Single", "Weekly", "Monthly"] },
+        "hourlyRate": { "type": "number" },
+        "serviceFee": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Declined", "InProgress", "Completed", "Cancelled", "ReplacementRequested"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Failed", "Refunded", "Partially Refunded"] },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "cancellationReason": { "type": "string", "maxLength": 400 },
+        "rescheduleRequestedDate": { "type": "string", "maxLength": 20 },
+        "rescheduleRequestedStart": { "type": "string", "maxLength": 10 },
+        "rescheduleRequestedEnd": { "type": "string", "maxLength": 10 },
+        "clockInTime": { "type": "string", "maxLength": 40 },
+        "clockInMethod": { "type": "string", "maxLength": 40 },
+        "clockInGeo": { "type": "string", "maxLength": 120 },
+        "clockOutTime": { "type": "string", "maxLength": 40 },
+        "clockOutMethod": { "type": "string", "maxLength": 40 },
+        "actualMinutes": { "type": "number" },
+        "lateFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "patientName", "familyOwnerId", "nurseId", "nurseOwnerId", "nurseName", "date", "startTime", "endTime", "durationHours", "packageType", "hourlyRate", "serviceFee", "discountAmount", "totalCost", "status", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "CareReport": {
+      "title": "CareReport",
+      "description": "Daily care observations and vitals measurements logged by assigned nurse.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "familyOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseName": { "type": "string", "maxLength": 100 },
+        "reportDate": { "type": "string", "maxLength": 20 },
+        "generalCondition": { "type": "string", "maxLength": 400 },
+        "activities": { "type": "string", "maxLength": 600 },
+        "foodFluidIntake": { "type": "string", "maxLength": 400 },
+        "tasksCompleted": { "type": "array", "description": "Up to 15 tasks" },
+        "medicationsAdministered": { "type": "array", "description": "Up to 15 medications" },
+        "bloodPressure": { "type": "string", "maxLength": 30 },
+        "bloodGlucose": { "type": "string", "maxLength": 30 },
+        "temperature": { "type": "string", "maxLength": 30 },
+        "weight": { "type": "string", "maxLength": 30 },
+        "observationsNote": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "patientId", "patientName", "familyOwnerId", "nurseOwnerId", "nurseName", "reportDate", "generalCondition", "activities", "foodFluidIntake", "tasksCompleted", "medicationsAdministered", "createdAt"]
+    },
+    "BookingMessage": {
+      "title": "BookingMessage",
+      "description": "Secure family-nurse conversation message tied to a booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["family", "nurse"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "attachmentLabel": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "familyOwnerId", "nurseOwnerId", "senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "NurseReview": {
+      "title": "NurseReview",
+      "description": "Structured post-shift rating and written review.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nurseOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerName": { "type": "string", "maxLength": 100 },
+        "professionalism": { "type": "number" },
+        "punctuality": { "type": "number" },
+        "communication": { "type": "number" },
+        "careQuality": { "type": "number" },
+        "overallRating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "moderationStatus": { "type": "string", "enum": ["Published", "Flagged", "Removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "nurseId", "nurseOwnerId", "reviewerId", "reviewerName", "professionalism", "punctuality", "communication", "careQuality", "overallRating", "comment", "moderationStatus", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Safety report, nurse misconduct report, or billing dispute.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "maxLength": 100 },
+        "reporterRole": { "type": "string", "enum": ["family", "nurse"] },
+        "subjectUserId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["Misconduct", "Missed Shift", "Safety Concern", "Billing Dispute", "Platform Issue"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "evidenceSummary": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Submitted", "Under Review", "Resolved", "Closed"] },
+        "adminResolutionNote": { "type": "string", "maxLength": 1000 },
+        "escalated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "reporterRole", "category", "description", "status", "escalated", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app alert for bookings, arrivals, payments, and moderation.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "maxLength": 60 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "title", "message", "category", "read", "createdAt"]
+    },
+    "FamilyInvite": {
+      "title": "FamilyInvite",
+      "description": "Delegated family access invitation for a patient profile.",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "maxLength": 100 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invitedEmail": { "type": "string", "maxLength": 160 },
+        "permissionLevel": { "type": "string", "enum": ["Care Manager", "View Only"] },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientId", "patientName", "ownerId", "invitedEmail", "permissionLevel", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security, verification, and patient-record access log.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "actorRole", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Configurable service areas, specialities, policies, and announcements.",
+      "type": "object",
+      "properties": {
+        "serviceAreas": { "type": "array", "description": "Up to 30 service areas" },
+        "specialities": { "type": "array", "description": "Up to 25 clinical specialities" },
+        "serviceFeePercent": { "type": "number" },
+        "cancellationPolicy": { "type": "string", "maxLength": 800 },
+        "refundPolicy": { "type": "string", "maxLength": 800 },
+        "announcement": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serviceAreas", "specialities", "serviceFeePercent", "cancellationPolicy", "refundPolicy", "announcement", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account profiles isolated by owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator allowlist."
+    },
+    "/nurses_public/{nurseId}": {
+      "schema": { "$ref": "#/entities/NursePublicProfile" },
+      "description": "Publicly searchable verified nurse catalog (no PII)."
+    },
+    "/nurses_private/{nurseId}": {
+      "schema": { "$ref": "#/entities/NursePrivateProfile" },
+      "description": "Nurse PII, license numbers, and uploaded documents."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/PatientProfile" },
+      "description": "Older adult patient profiles with family & assigned nurse access control."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Nurse-patient bookings, attendance records, and payment state."
+    },
+    "/care_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CareReport" },
+      "description": "Daily care reports and health vitals observations."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/BookingMessage" },
+      "description": "Booking-scoped family-nurse messages."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/NurseReview" },
+      "description": "Structured ratings and moderated written reviews."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Safety reports, nurse misconduct reports, and disputes."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications."
+    },
+    "/family_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/FamilyInvite" },
+      "description": "Delegated family member access invitations."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable security and access audit trail."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Platform configuration, categories, and policies."
+    }
+  }
+}

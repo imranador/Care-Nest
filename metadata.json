@@ -1,0 +1,6 @@
+{
+  "name": "CareNest",
+  "description": "In-home elderly nursing coordination platform connecting families with verified nurses for booking, attendance tracking, daily care reports, and clinical oversight.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
